@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+    <!-- ===== PWA / Theme Color ===== -->
+    <meta name="theme-color" content="#009865" />
+    <meta name="theme-color" content="#009865" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#006b46" media="(prefers-color-scheme: dark)" />
+    <meta name="msapplication-navbutton-color" content="#009865" />
+    <meta name="msapplication-TileColor" content="#009865" />
+    <meta name="msapplication-TileImage" content="/icons/icon-144x144.png" />
+
+    <!-- ===== App Meta ===== -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Ramadhan Map" />
+    <meta name="application-name" content="Ramadhan Map" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- ===== SEO ===== -->
+    <title>Bangsamoro Ramadhan Calendar Map 2026</title>
+    <meta name="description" content="Bangsamoro Ramadhan Calendar Map 2026 — Official fasting and prayer schedule (Fajr, Dhuhr, Asr, Maghrib, Isha) for all cities and municipalities across the Philippines. 1447 Hijri." />
+    <meta name="keywords" content="Ramadhan 2026, Philippines prayer times, Bangsamoro, BARMM, fasting schedule, Fajr, Maghrib, Isha, Dhuhr, Asr, 1447 Hijri" />
+    <meta name="author" content="Raldin Casidar Studios" />
+
+    <!-- ===== Open Graph ===== -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bangsamoro Ramadhan Calendar Map 2026" />
+    <meta property="og:description" content="Interactive map with Ramadhan prayer schedules for all cities and municipalities in the Philippines — Fajr, Dhuhr, Asr, Maghrib, Isha." />
+    <meta property="og:site_name" content="Bangsamoro Ramadhan Calendar Map" />
+
+    <!-- ===== Twitter Card ===== -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bangsamoro Ramadhan Calendar Map 2026" />
+    <meta name="twitter:description" content="Interactive prayer schedule map for Ramadhan 1447H across all Philippines cities." />
+
+    <!-- ===== Manifest ===== -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- ===== Favicon & Icons (will be replaced by dynamic canvas icons) ===== -->
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" sizes="144x144" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/icons/icon.svg" />
+
+    <!-- ===== Fonts ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- ===== Leaflet CSS ===== -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+    <style>
+      html, body, #root { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+      * { -webkit-tap-highlight-color: transparent; }
+
+      /* iOS safe area support */
+      body {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+
+      /* Prevent iOS bounce scroll */
+      html { overscroll-behavior: none; }
+
+      /* Splash screen for PWA */
+      #pwa-splash {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #009865 0%, #006b46 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        opacity: 1;
+        transition: opacity 0.5s ease;
+        pointer-events: none;
+      }
+      #pwa-splash.fade-out { opacity: 0; }
+      #pwa-splash canvas { border-radius: 24px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+      #pwa-splash p {
+        color: white;
+        font-family: 'Poppins', system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        margin-top: 16px;
+        opacity: 0.8;
+        letter-spacing: 0.5px;
+      }
+      #pwa-splash h1 {
+        color: white;
+        font-family: 'Poppins', system-ui, sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 8px 0 0;
+        text-align: center;
+      }
+      #pwa-splash .yellow-badge {
+        background: #fed700;
+        color: #333;
+        font-family: 'Poppins', system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 14px;
+        border-radius: 20px;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PWA Splash Screen -->
+    <div id="pwa-splash">
+      <canvas id="splash-icon" width="96" height="96"></canvas>
+      <h1>Bangsamoro Ramadhan<br/>Calendar Map</h1>
+      <div class="yellow-badge">🌙 1447H · 2026</div>
+      <p>Loading prayer schedules…</p>
+    </div>
+
+    <div id="root"></div>
+
+    <!-- Inline splash icon drawing -->
+    <script>
+      (function() {
+        try {
+          const canvas = document.getElementById('splash-icon');
+          const ctx = canvas.getContext('2d');
+          const size = 96;
+          const s = size / 512;
+
+          // Green bg
+          const r = 80 * s;
+          ctx.beginPath();
+          ctx.moveTo(r, 0); ctx.lineTo(size-r, 0);
+          ctx.quadraticCurveTo(size,0,size,r);
+          ctx.lineTo(size,size-r);
+          ctx.quadraticCurveTo(size,size,size-r,size);
+          ctx.lineTo(r,size);
+          ctx.quadraticCurveTo(0,size,0,size-r);
+          ctx.lineTo(0,r);
+          ctx.quadraticCurveTo(0,0,r,0);
+          ctx.closePath();
+          ctx.fillStyle = '#006b46';
+          ctx.fill();
+
+          // Mosque body
+          ctx.fillStyle = 'white';
+          ctx.fillRect(156*s, 280*s, 200*s, 140*s);
+
+          // Dome
+          ctx.beginPath();
+          ctx.ellipse(256*s, 280*s, 80*s, 60*s, 0, Math.PI, 0, true);
+          ctx.fill();
+
+          // Door
+          ctx.fillStyle = '#009865';
+          ctx.beginPath();
+          ctx.arc(256*s, 360*s, 30*s, Math.PI, 0, false);
+          ctx.lineTo(286*s, 420*s); ctx.lineTo(226*s, 420*s);
+          ctx.closePath(); ctx.fill();
+
+          // Minarets
+          ctx.fillStyle = 'white';
+          ctx.fillRect(140*s, 240*s, 24*s, 160*s);
+          ctx.fillRect(348*s, 240*s, 24*s, 160*s);
+          ctx.fillStyle = '#fed700';
+          ctx.beginPath(); ctx.ellipse(152*s,235*s,13*s,22*s,0,0,Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(360*s,235*s,13*s,22*s,0,0,Math.PI*2); ctx.fill();
+
+          // Crescent
+          ctx.fillStyle = '#fed700';
+          ctx.beginPath(); ctx.arc(252*s, 118*s, 30*s, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#009865';
+          ctx.beginPath(); ctx.arc(266*s, 110*s, 24*s, 0, Math.PI*2); ctx.fill();
+
+          // Fade out splash after app loads
+          window.addEventListener('load', function() {
+            setTimeout(function() {
+              const splash = document.getElementById('pwa-splash');
+              if (splash) {
+                splash.classList.add('fade-out');
+                setTimeout(() => splash.remove(), 600);
+              }
+            }, 800);
+          });
+        } catch(e) {
+          // Remove splash immediately if canvas fails
+          const splash = document.getElementById('pwa-splash');
+          if (splash) splash.remove();
+        }
+      })();
+    </script>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

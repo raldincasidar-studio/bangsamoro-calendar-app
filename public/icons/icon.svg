@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="80" fill="#009865"/>
+  
+  <!-- Decorative circles -->
+  <circle cx="430" cy="80" r="80" fill="#007a50" opacity="0.5"/>
+  <circle cx="80" cy="430" r="60" fill="#007a50" opacity="0.4"/>
+  
+  <!-- Mosque dome and body -->
+  <!-- Main body -->
+  <rect x="156" y="280" width="200" height="140" rx="8" fill="white"/>
+  
+  <!-- Main dome -->
+  <ellipse cx="256" cy="280" rx="80" ry="60" fill="white"/>
+  
+  <!-- Door -->
+  <rect x="226" y="330" width="60" height="90" rx="30" fill="#009865"/>
+  
+  <!-- Left minaret -->
+  <rect x="140" y="240" width="24" height="140" rx="6" fill="white"/>
+  <ellipse cx="152" cy="240" rx="12" ry="18" fill="#fed700"/>
+  <polygon points="152,200 140,240 164,240" fill="#fed700"/>
+  
+  <!-- Right minaret -->
+  <rect x="348" y="240" width="24" height="140" rx="6" fill="white"/>
+  <ellipse cx="360" cy="240" rx="12" ry="18" fill="#fed700"/>
+  <polygon points="360,200 348,240 372,240" fill="#fed700"/>
+
+  <!-- Crescent moon top -->
+  <path d="M256 120 C256 100, 276 80, 296 80 C276 90, 264 108, 264 130 C264 150, 276 168, 296 175 C276 175, 256 158, 256 140 Z" fill="#fed700" transform="rotate(-20, 256, 130)"/>
+  
+  <!-- Star -->
+  <polygon points="320,95 323,105 333,105 325,111 328,121 320,115 312,121 315,111 307,105 317,105" fill="#fed700"/>
+  
+  <!-- Base ground line -->
+  <rect x="120" y="416" width="272" height="8" rx="4" fill="#fed700" opacity="0.6"/>
+</svg>
